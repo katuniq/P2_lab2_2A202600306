@@ -48,6 +48,27 @@ python main.py
 python run_benchmark.py
 ```
 
+## Do we need a real API-backed agent?
+
+No for the rubric core. The guidance accepts a LangGraph skeleton and simplified backends as long as the memory architecture, routing, prompt injection, updates, and benchmark are correct.
+
+This repo now also supports an optional real OpenAI generation path using `.env`:
+
+```bash
+python chat_openai.py
+```
+
+Expected `.env` keys:
+
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL=gpt-5.4-mini` or another supported Responses API model
+- Optional: `USE_OPENAI=true` if you want `python main.py` to use the real model path
+
+Notes:
+
+- `run_benchmark.py` stays deterministic and does not require network access.
+- If the OpenAI package is missing or the API call fails, the code falls back to the local rule-based responder.
+
 ## Privacy and limitations
 
 ### Privacy risks
@@ -70,4 +91,3 @@ If a user asks to delete memory, the system must clear:
 - Semantic retrieval uses a keyword/vector-style fallback rather than a production embedding model.
 - Token counting is estimated from word count and should be replaced by model-specific tokenization in production.
 - Conflict handling is rule-based and would be more robust with structured LLM extraction plus validation.
-

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -21,6 +22,8 @@ PRIORITY_ORDER = ["short_term", "semantic", "episodic", "profile"]
 class MultiMemoryAgent:
     data_dir: Path
     memory_budget: int = 180
+    use_openai: bool = False
+    openai_model: str | None = None
 
     def __post_init__(self) -> None:
         self.router = MemoryRouter()
@@ -28,6 +31,9 @@ class MultiMemoryAgent:
         self.profile = JsonProfileMemory(self.data_dir / "profile.json")
         self.episodic = JsonEpisodeMemory(self.data_dir / "episodes.json")
         self.semantic = SemanticMemory(self.data_dir / "semantic_docs.json")
+        self._openai_client = None
+        if self.use_openai:
+            self._openai_client = self._build_openai_client()
 
     def retrieve_memory(self, user_input: str) -> MemoryState:
         intent = self.router.route(user_input)
@@ -150,7 +156,7 @@ class MultiMemoryAgent:
             "memory_trace": [{"stage": "retrieve", "intent": "none"}],
         }
         prompt = self.build_prompt(state, user_input)
-        reply = self._generate_response(user_input, state, use_memory=use_memory)
+        reply = self._generate_response(user_input, state, prompt, use_memory=use_memory)
         self.short_term.add("assistant", reply)
         self._save_memories(user_input, reply)
         return {
@@ -160,7 +166,16 @@ class MultiMemoryAgent:
             "token_estimate": rough_token_count(prompt) + rough_token_count(reply),
         }
 
-    def _generate_response(self, user_input: str, state: MemoryState, use_memory: bool) -> str:
+    def _generate_response(
+        self, user_input: str, state: MemoryState, prompt: str, use_memory: bool
+    ) -> str:
+        if self._openai_client is not None:
+            try:
+                return self._generate_openai_response(prompt)
+            except Exception:
+                # Fall back to deterministic logic so the lab still runs offline.
+                pass
+
         lowered = user_input.lower()
         profile = state["user_profile"]
         if "what is my name" in lowered:
@@ -200,6 +215,29 @@ class MultiMemoryAgent:
                 f"and used {state['memory_trace'][-1].get('total', 0)} estimated tokens."
             )
         return "I can help with profile recall, past outcomes, and semantic FAQ retrieval."
+
+    def _build_openai_client(self):
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            return None
+        try:
+            from openai import OpenAI
+        except ImportError:
+            return None
+        return OpenAI(api_key=api_key)
+
+    def _generate_openai_response(self, prompt: str) -> str:
+        if self._openai_client is None:
+            raise RuntimeError("OpenAI client is not configured.")
+        model = self.openai_model or os.getenv("OPENAI_MODEL") or "gpt-5.4-mini"
+        response = self._openai_client.responses.create(
+            model=model,
+            input=prompt,
+        )
+        text = getattr(response, "output_text", "")
+        if text:
+            return text.strip()
+        raise RuntimeError("OpenAI response did not include output_text.")
 
     def _save_memories(self, user_input: str, reply: str) -> None:
         updates = extract_profile_updates(user_input)
