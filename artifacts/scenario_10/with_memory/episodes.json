@@ -1,0 +1,19 @@
+[
+  {
+    "summary": "We fixed the API container bug by using the Docker service name. Resolved.",
+    "outcome": "Use the Docker service name instead of localhost for container-to-container calls.",
+    "tags": [
+      "task",
+      "outcome"
+    ]
+  },
+  {
+    "summary": "Debugged Docker hostname resolution issue",
+    "outcome": "Use the Docker service name instead of localhost for container-to-container calls.",
+    "tags": [
+      "docker",
+      "networking",
+      "debug"
+    ]
+  }
+]

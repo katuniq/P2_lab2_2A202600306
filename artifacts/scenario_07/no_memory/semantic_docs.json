@@ -1,0 +1,14 @@
+[
+  {
+    "text": "Use the Docker service name instead of localhost for container-to-container calls in docker compose.",
+    "source": "faq"
+  },
+  {
+    "text": "For Redis persistence in this lab, use AOF or RDB snapshots and define a deletion policy for stale profile memory.",
+    "source": "faq"
+  },
+  {
+    "text": "ChromaDB or a fallback vector search layer can support semantic retrieval over chunked study notes.",
+    "source": "faq"
+  }
+]

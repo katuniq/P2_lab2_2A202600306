@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "scenario": "Recall user name after 6 turns",
+    "category": "profile recall",
+    "no_memory_result": "I don't know your name yet.",
+    "with_memory_result": "Linh",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 626,
+      "with_memory": 882,
+      "delta": 256
+    }
+  },
+  {
+    "id": 2,
+    "scenario": "Allergy conflict update",
+    "category": "conflict update",
+    "no_memory_result": "I don't know your allergy yet.",
+    "with_memory_result": "soy, not milk",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 278,
+      "with_memory": 289,
+      "delta": 11
+    }
+  },
+  {
+    "id": 3,
+    "scenario": "Favorite food profile recall",
+    "category": "profile recall",
+    "no_memory_result": "I don't know your favorite food yet.",
+    "with_memory_result": "pho",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 260,
+      "with_memory": 264,
+      "delta": 4
+    }
+  },
+  {
+    "id": 4,
+    "scenario": "Summarize profile facts",
+    "category": "profile recall",
+    "no_memory_result": "I do not have profile details stored yet.",
+    "with_memory_result": "I know these profile facts: favorite_food=banh mi, name=Minh, timezone=Vietnam.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 382,
+      "with_memory": 501,
+      "delta": 119
+    }
+  },
+  {
+    "id": 5,
+    "scenario": "Episodic recall for debug lesson",
+    "category": "episodic recall",
+    "no_memory_result": "I don't have a previous debug outcome stored.",
+    "with_memory_result": "Use the Docker service name instead of localhost for container-to-container calls.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 188,
+      "with_memory": 264,
+      "delta": 76
+    }
+  },
+  {
+    "id": 6,
+    "scenario": "Second episodic recall after other turns",
+    "category": "episodic recall",
+    "no_memory_result": "I don't have a previous debug outcome stored.",
+    "with_memory_result": "Use the Docker service name instead of localhost for container-to-container calls.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 311,
+      "with_memory": 459,
+      "delta": 148
+    }
+  },
+  {
+    "id": 7,
+    "scenario": "Semantic retrieval for Docker FAQ",
+    "category": "semantic retrieval",
+    "no_memory_result": "Containers usually communicate over the network, but I do not have the stored reference.",
+    "with_memory_result": "Use the Docker service name instead of localhost for container-to-container calls in docker compose.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 78,
+      "with_memory": 95,
+      "delta": 17
+    }
+  },
+  {
+    "id": 8,
+    "scenario": "Semantic retrieval for Redis durability",
+    "category": "semantic retrieval",
+    "no_memory_result": "I can help with profile recall, past outcomes, and semantic FAQ retrieval.",
+    "with_memory_result": "For Redis persistence in this lab, use AOF or RDB snapshots and define a deletion policy for stale profile memory.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 80,
+      "with_memory": 134,
+      "delta": 54
+    }
+  },
+  {
+    "id": 9,
+    "scenario": "Trim and token budget behavior",
+    "category": "trim/token budget",
+    "no_memory_result": "I kept the most important memory within a budget of 120 tokens and used 0 estimated tokens.",
+    "with_memory_result": "I kept the most important memory within a budget of 120 tokens and used 119 estimated tokens.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 661,
+      "with_memory": 877,
+      "delta": 216
+    }
+  },
+  {
+    "id": 10,
+    "scenario": "Combined profile and episode recall",
+    "category": "mixed recall",
+    "no_memory_result": "I don't have a previous debug outcome stored.",
+    "with_memory_result": "Use the Docker service name instead of localhost for container-to-container calls.",
+    "pass": true,
+    "memory_hit_rate": 1.0,
+    "token_budget_breakdown": {
+      "no_memory": 389,
+      "with_memory": 498,
+      "delta": 109
+    }
+  }
+]
